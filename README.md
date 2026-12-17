@@ -4,8 +4,9 @@ Replacement for my [openvpn-client](https://github.com/valterm/openvpn-client) t
 
 ## Environment variables
 
-| Variable | Default | Description |
+| Variable | Default | Meaning |
 | --- | --- | --- |
-| `IPV6_ENABLED` | `true` | Set to `false` or `0` to block IPv6 and use only the IPv4 addresses, routes, and DNS servers in the selected config. Set to `true` or `1` to allow IPv6 through a WireGuard config that supports it. |
-| `LOCAL_NETWORK` | Empty | Comma-separated IPv4 or IPv6 source CIDRs allowed to open inbound connections on Docker's bridge interface.|
-| `WIREGUARD_HEALTHCHECK_URL` | `https://1.1.1.1/cdn-cgi/trace` | HTTP or HTTPS endpoint the Docker health check requests through `wg0` every 30 seconds. |
+| `WIREGUARD_CONFIG_DIR` | `./configs` | Compose host directory containing WireGuard profiles. |
+| `IPV6_ENABLED` | `true` | `false` or `0` disables IPv6, `true` and `1` enable it. |
+| `LOCAL_NETWORK` | Empty | Comma-separated RFC 1918 IPv4 or IPv6 ULA addresses or CIDRs, e.g. `192.168.1.12/32,fd00:1::12/128`. |
+| `WIREGUARD_HEALTHCHECK_URL` | `https://1.1.1.1/cdn-cgi/trace` | HTTP or HTTPS probe. |

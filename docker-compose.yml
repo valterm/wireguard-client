@@ -1,14 +1,17 @@
 services:
   wireguard:
     image: valtimalti/wireguard-client:latest
-    cap_add:
-      - NET_ADMIN
-    cap_drop:
-      - NET_RAW
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, SETPCAP, SETUID, SETGID]
+    security_opt:
+      - no-new-privileges:true
+    dns: [127.0.0.1]
     sysctls:
       net.ipv4.conf.all.src_valid_mark: "1"
+      net.ipv4.ip_unprivileged_port_start: "53"
     environment:
       IPV6_ENABLED: "${IPV6_ENABLED-true}"
       LOCAL_NETWORK: "${LOCAL_NETWORK-}"
+      WIREGUARD_HEALTHCHECK_URL: "${WIREGUARD_HEALTHCHECK_URL-https://1.1.1.1/cdn-cgi/trace}"
     volumes:
       - /path/to/configs:/configs:ro
