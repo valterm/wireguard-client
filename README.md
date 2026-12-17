@@ -1,5 +1,6 @@
 # Wireguard Client
 A docker image for a wireguard client with built-in blackholing.
+Replacement for my [openvpn-client](https://github.com/valterm/openvpn-client) that works with mullvad.
 
 ## Environment variables
 
