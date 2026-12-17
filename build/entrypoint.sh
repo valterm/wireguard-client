@@ -123,6 +123,12 @@ table $table {
         type route hook output priority mangle; policy accept;
         ct direction reply ct mark $mark meta mark set $mark
     }
+    # The output hook still sees the initial route (often wg0). Check the
+    # final interface after the reply mark has triggered a new route lookup.
+    chain check_replies {
+        type filter hook postrouting priority filter; policy accept;
+        ct direction reply ct mark $mark oif != "eth0" drop
+    }
 }
 add rule $table input iif "eth0" meta mark $mark ct mark $mark ct direction original ct state { new, established } accept
 NFT
@@ -131,7 +137,7 @@ NFT
             [[ -n $sources ]] || continue
             cat <<NFT
 add rule $table mark_inbound iif "eth0" $family saddr { $sources } ct direction original ct state { new, established } ct mark set $mark meta mark set $mark
-add rule $table output oif "eth0" $family daddr { $sources } ct mark $mark ct direction reply ct state established accept
+add rule $table output $family daddr { $sources } meta mark $mark ct mark $mark ct direction reply ct state established accept
 NFT
         done
     } | nft -f -
