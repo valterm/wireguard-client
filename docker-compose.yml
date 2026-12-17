@@ -1,0 +1,14 @@
+services:
+  wireguard:
+    image: valtimalti/wireguard-client:latest
+    cap_add:
+      - NET_ADMIN
+    cap_drop:
+      - NET_RAW
+    sysctls:
+      net.ipv4.conf.all.src_valid_mark: "1"
+    environment:
+      IPV6_ENABLED: "${IPV6_ENABLED-true}"
+      LOCAL_NETWORK: "${LOCAL_NETWORK-}"
+    volumes:
+      - /path/to/configs:/configs:ro
