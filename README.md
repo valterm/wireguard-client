@@ -1,5 +1,5 @@
 # Wireguard Client
-A docker image for a wireguard client with a built-in killswitch.
+A docker image for a wireguard client with built-in blackholing.
 
 ## Environment variables
 
